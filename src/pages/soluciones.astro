@@ -1,0 +1,59 @@
+---
+// Kenny Bustillo 04/12/2026
+// Astro genera /soluciones/ a partir del nombre de este archivo. Cada objeto
+// de sistemas describe una ficha del catálogo y apunta a la página del sistema.
+// Cuando agregue otro producto, puedo sumar su ficha sin cambiar el menú.
+import Icon from '../components/Icon.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { media, sitePath } from '../lib/site';
+
+const sistemas = [
+  {
+    name: 'Cabal POS',
+    category: 'Gestión comercial',
+    description: 'Administrá ventas, inventario, compras y cierres contables en una o varias sucursales desde un solo sistema.',
+    path: 'cabal-pos/',
+    image: 'cabal-pos-resumen.webp',
+    imageAlt: 'Resumen de ventas de Cabal POS con datos de demostración',
+    width: 1440,
+    height: 900,
+  },
+];
+---
+<SiteLayout
+  title="Soluciones empresariales | KADAN Technology Group"
+  description="Explorá los sistemas empresariales de KADAN, empezando por Cabal POS para ventas, inventario y gestión comercial."
+  currentPath="soluciones/"
+>
+  <section class="section product" aria-labelledby="soluciones-titulo">
+    <div class="shell">
+      <div class="section-head">
+        <h1 id="soluciones-titulo" class="page-title">Soluciones empresariales<span>.</span></h1>
+        <p>Explorá los sistemas de KADAN para gestionar procesos de negocio, desde la operación diaria hasta el análisis de resultados.</p>
+      </div>
+      {/* Kenny Bustillo 04/12/2026
+          Con map creo una ficha por sistema. Uso feature para acomodar el
+          resumen junto a la captura en escritorio y apilarlos en móvil.
+          sitePath prepara el enlace de detalle y media ubica la captura. */}
+      <div class="solution-list">
+        {sistemas.map(system => (
+          <article class="feature solution-card">
+            <div class="solution-copy">
+              <p class="eyebrow">{system.category}</p>
+              <h2>{system.name}</h2>
+              <p class="solution-description">{system.description}</p>
+              <a class="btn secondary" href={sitePath(system.path)}>Conocer {system.name}<Icon name="chevron-right" size={17}/></a>
+            </div>
+            <img
+              src={media(system.image)}
+              width={system.width}
+              height={system.height}
+              alt={system.imageAlt}
+              decoding="async"
+            />
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</SiteLayout>

@@ -8,7 +8,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import { contactEmail, sitePath } from '../lib/site';
 
 const servicesUrl = sitePath('servicios/');
-const cabalUrl = sitePath('cabal-pos/');
+const solutionsUrl = sitePath('soluciones/');
 
 // Kenny Bustillo 04/12/2026
 // x e y ubican cada enlace en el lienzo de 640 por 435. Los paso a porcentajes
@@ -43,7 +43,7 @@ const constelaciones = [
         <p>Desarrollamos aplicaciones, conectamos tus sistemas y automatizamos el trabajo que hoy hacés a mano.</p>
         <div class="actions">
           <a class="btn primary" href="#contacto"><Icon name="msg" size={18}/>Hablemos de tu proyecto</a>
-          <a class="btn secondary" href={cabalUrl}>Conocer Cabal POS</a>
+          <a class="btn secondary" href={solutionsUrl}>Explorar soluciones</a>
         </div>
       </div>
       <div class="art">
@@ -73,7 +73,7 @@ const constelaciones = [
       Cada article resume una página y enlaza a su ruta. Sus ids mantienen
       funcionando los enlaces que apuntaban a estas secciones en la primera
       versión de la portada, por ejemplo /#soluciones. */}
-  <section class="section" aria-label="Servicios, Cabal POS y Nosotros">
+  <section class="section" aria-label="Servicios, Soluciones y Nosotros">
     <div class="shell home-overview">
       <article id="servicios">
         <h2>Servicios</h2>
@@ -81,9 +81,9 @@ const constelaciones = [
         <a class="btn secondary" href={servicesUrl}>Explorar servicios</a>
       </article>
       <article id="soluciones">
-        <h2>Cabal POS</h2>
-        <p>Controlá ventas, inventario y compras en una o varias sucursales, desde caja hasta el cierre contable.</p>
-        <a class="btn secondary" href={cabalUrl}>Ver módulos de Cabal POS</a>
+        <h2>Soluciones</h2>
+        <p>Conocé nuestros sistemas empresariales, empezando por Cabal POS para ventas, inventario y gestión comercial.</p>
+        <a class="btn secondary" href={solutionsUrl}>Ver soluciones</a>
       </article>
       <article id="equipo">
         <h2>Nosotros</h2>

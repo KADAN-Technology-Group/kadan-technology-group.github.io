@@ -1,6 +1,6 @@
 ---
 // Kenny Bustillo 04/12/2026
-// Este layout envuelve las cuatro páginas. Cargo acá fuentes y estilos para que
+// Este layout envuelve todas las páginas. Cargo acá fuentes y estilos para que
 // Astro los incluya cada vez que una página use SiteLayout. También importo Icon
 // para los botones y las funciones que arman las rutas del sitio.
 import '@fontsource-variable/instrument-sans/index.css';
@@ -16,7 +16,7 @@ import { media, sitePath } from '../lib/site';
 interface Props {
   title: string;
   description: string;
-  currentPath: '' | 'servicios/' | 'cabal-pos/' | 'nosotros/';
+  currentPath: '' | 'servicios/' | 'soluciones/' | 'cabal-pos/' | 'nosotros/';
 }
 
 const { title, description, currentPath } = Astro.props;
@@ -24,13 +24,13 @@ const home = sitePath();
 const contact = `${home}#contacto`;
 
 // Kenny Bustillo 04/12/2026
-// Uso el mismo listado de enlaces en todo el sitio. Al recorrerlo comparo path
-// con currentPath. class:list aplica la clase current solo cuando coinciden.
-// En ese mismo enlace, aria-current informa que es la página que se está viendo.
+// Uso el mismo listado de enlaces en todo el sitio. Cada enlace apunta a una
+// sección principal. Soluciones lleva al catálogo, donde cada sistema tiene
+// su propio enlace y puede tener su propia página de detalle.
 const navigation = [
   { label: 'Inicio', path: '' },
   { label: 'Servicios', path: 'servicios/' },
-  { label: 'Cabal POS', path: 'cabal-pos/' },
+  { label: 'Soluciones', path: 'soluciones/' },
   { label: 'Nosotros', path: 'nosotros/' },
 ];
 ---
@@ -61,12 +61,21 @@ const navigation = [
         <button class="hamb" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
           <Icon name="menu"/>
         </button>
+        {/* Kenny Bustillo 04/12/2026
+            Marco página cuando el enlace coincide con currentPath. Si estoy
+            dentro de Cabal POS, resalto Soluciones como sección activa.
+            aria-current="location" indica la sección y "page" la página exacta. */}
         <nav id="menu" aria-label="Navegación principal">
-          {navigation.map(({ label, path }) => (
-            <a href={sitePath(path)} class:list={{ current: path === currentPath }} aria-current={path === currentPath ? 'page' : undefined}>
-              {label}
-            </a>
-          ))}
+          {navigation.map(({ label, path }) => {
+            const isPage = path === currentPath;
+            const isSection = path === 'soluciones/' && currentPath === 'cabal-pos/';
+
+            return (
+              <a href={sitePath(path)} class:list={{ current: isPage || isSection }} aria-current={isPage ? 'page' : isSection ? 'location' : undefined}>
+                {label}
+              </a>
+            );
+          })}
           <a href={contact}>Contacto</a>
         </nav>
         <a class="nav-cta" href={contact}><Icon name="msg" size={17}/>Hablemos</a>

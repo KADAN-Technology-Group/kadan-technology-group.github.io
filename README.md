@@ -31,6 +31,7 @@ Astro genera una página para cada archivo de `src/pages/`.
 | --- | --- |
 | `/` | Portada y contacto en `index.astro` |
 | `/servicios/` | Servicios y entregables en `servicios.astro`, con los datos en `src/data/services.ts` |
+| `/soluciones/` | Catálogo de sistemas de KADAN en `soluciones.astro` |
 | `/cabal-pos/` | Galería, módulos y solicitud de demostración en `cabal-pos.astro` |
 | `/nosotros/` | Experiencia, misión y visión en `nosotros.astro` |
 

@@ -5,7 +5,7 @@
 // se carga en el navegador y cambia las capturas cuando alguien las recorre.
 import Icon from '../components/Icon.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { contactEmail, media } from '../lib/site';
+import { contactEmail, media, sitePath } from '../lib/site';
 
 // Kenny Bustillo 04/12/2026
 // mailto abre la aplicación de correo que tiene configurada el visitante.
@@ -125,7 +125,10 @@ const totalOpcionesCabal = menuCabal.reduce((total, group) => total + group.item
       El botón de demostración reutiliza el correo de contacto del sitio. */}
   <section id="soluciones" class="section product" aria-labelledby="cabal-titulo">
     <div class="shell">
-      <div class="eyebrow"><i></i> Soluciones</div>
+      {/* Kenny Bustillo 04/12/2026
+          Este enlace lleva al catálogo aunque el visitante haya abierto
+          Cabal POS directamente desde un marcador o un enlace compartido. */}
+      <a class="catalog-back" href={sitePath('soluciones/')}><Icon name="chevron-left" size={16}/> Todas las soluciones</a>
       <div class="feature">
         <div class="product-copy">
           <h1 id="cabal-titulo" class="page-title">Cabal POS<span>.</span></h1>

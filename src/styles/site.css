@@ -249,6 +249,56 @@ header{position:sticky;top:0;z-index:10;background:#080708f2;border-bottom:1px s
   margin-top: 23px;
 }
 
+/* Kenny Bustillo 04/12/2026
+ * Reutilizo la cuadrícula de .feature en el catálogo. Cada ficha junta
+ * el resumen, el enlace al sistema y una captura. La imagen mantiene sus
+ * proporciones al hacerse más angosta y el enlace se acomoda con el texto.
+ */
+.solution-list {
+  display: grid;
+  gap: 20px;
+}
+
+.solution-card {
+  margin-top: 0;
+  padding: clamp(16px, 3vw, 34px);
+  border: 1px solid #663143;
+  border-radius: 14px;
+  background: #181216;
+}
+
+.solution-copy h2 {
+  margin: 10px 0 12px;
+  font-size: clamp(1.9rem, 3.4vw, 3.3rem);
+}
+
+.solution-description {
+  margin-bottom: 20px;
+  color: var(--quiet);
+  line-height: 1.65;
+}
+
+.solution-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.catalog-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: #e7cbd4;
+  font-weight: 600;
+}
+
+.catalog-back:hover {
+  color: white;
+}
+
 .product-copy .lead {
   margin: 19px 0 12px;
   color: white;
@@ -915,7 +965,7 @@ footer span{gap:7px}
    * conservan su texto completo y toda la fila responde al toque.
    */
   .actions, .contact-actions { display: grid; }
-  .home-overview .btn, .product-copy .btn { width: 100%; }
+  .home-overview .btn, .product-copy .btn, .solution-copy .btn { width: 100%; }
 }
 
 @media (max-width: 360px) {
