@@ -1,10 +1,9 @@
 ---
-// Kenny Bustillo 04/12/2026
-// Este layout envuelve todas las páginas. Cargo acá fuentes y estilos para que
-// Astro los incluya cada vez que una página use SiteLayout. También importo Icon
-// para los botones y las funciones que arman las rutas del sitio.
+// Kenny Bustillo 08/12/2026
+// Cargo Instrument Sans en SiteLayout para que las cinco páginas compartan la
+// misma letra. La versión variable trae varios grosores de esa misma fuente,
+// que uso para distinguir los títulos, los botones y el texto de lectura.
 import '@fontsource-variable/instrument-sans/index.css';
-import '@fontsource/space-mono/latin-400.css';
 import '../styles/site.css';
 import Icon from '../components/Icon.astro';
 import { media, sitePath } from '../lib/site';
